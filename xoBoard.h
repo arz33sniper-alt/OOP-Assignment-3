@@ -1,7 +1,7 @@
 #ifndef xo_BOARD_H
 #define xo_BOARD_H
 
-\#include "BoardGame_Framework.h"
+#include "BoardGame_Framework.h"
 #include <vector>
 #include <memory>
 
