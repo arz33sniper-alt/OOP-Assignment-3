@@ -19,7 +19,7 @@ EMAIL3:        20250275@stud.fci-cu.edu.eg
 FILES3:        Group Game 2 (w/ Reem Hamdy) | Part 2: Misere Tic-Tac-Toe, Diamond Tic-Tac-Toe
 
 ID4:           20250823
-NAME4:         Reem Hamdy Tawfik Alrefaay (Team Leader)
+NAME4:         Reem Hamdy Tawfik Alrefaay
 EMAIL4:        20250823@stud.fci-cu.edu.eg
 FILES4:        Group Game 2 (w/ Sara Yasser) | Part 2: 4x4 Tic-Tac-Toe, Pyramid Tic-Tac-Toe
 
