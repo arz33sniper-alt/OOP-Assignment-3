@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "InfinityXO_Game.h"
 #include <iostream>
+#include "xoBoard.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
