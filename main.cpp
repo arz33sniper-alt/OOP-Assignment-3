@@ -6,7 +6,7 @@
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
+    auto board = std::make_shared<xoBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
