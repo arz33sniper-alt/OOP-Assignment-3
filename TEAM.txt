@@ -1,7 +1,7 @@
 // File with team details and who did which part of the code (CS213 - Assignment 3)
 SECTION:       S39_S40
 
-ZIP_FILE:      A3_S39_S40_Part1_Hagar_20250212_20250213_20250275_20250823.zip
+ZIP_FILE:      A3_S39_S40_Part1_Hager_20250212_20250213_20250275_20250823.zip
 
 ID1:           20250212
 NAME1:         Khaled Mohamed Hussien
