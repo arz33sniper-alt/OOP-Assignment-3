@@ -3,6 +3,8 @@
 #include "InfinityXO_Game.h"
 #include "xoBoard.h"
 #include "MemoryXO_UI.h"
+#include "FiveByFiveXO_Game.h"
+#include "WordXO_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -32,6 +34,27 @@ void play_memory_xo() {
     game.run();
 }
 
+void play_five_by_five_xo() {
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+    std::cout << "Final Score -> X: " << board->count_three_in_a_row('X')
+              << " | O: " << board->count_three_in_a_row('O') << "\n";
+}
+
+void play_word_xo() {
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -40,6 +63,8 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Infinity Tic-Tac-Toe (3x3)\n"
             << "3. Memory Tic-Tac-Toe (3x3)\n"
+            << "4. 5x5 Tic-Tac-Toe\n"
+            << "5. Word Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -61,6 +86,12 @@ int main() {
             break;
         case 3:
             play_memory_xo();
+            break;
+        case 4:
+            play_five_by_five_xo();
+            break;
+        case 5:
+            play_word_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
