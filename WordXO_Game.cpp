@@ -102,6 +102,69 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+WordAIPlayer::WordAIPlayer(std::string name, char symbol)
+    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {
+}
+
+std::optional<bgf::Move<char>> WordAIPlayer::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) {
+        return std::nullopt;
+    }
+
+    std::unique_ptr<bgf::Board<char>> sim = board->clone();
+    std::vector<bgf::Move<char>> moves = sim->get_valid_moves(this->symbol);
+    if (moves.empty()) {
+        return std::nullopt;
+    }
+
+    for (const bgf::Move<char>& move : moves) {
+        sim->update_board(move);
+        if (sim->is_win(*this)) {
+            return move;
+        }
+        sim->undo_move(move);
+    }
+
+    bgf::Player<char> opp("Opponent", 'O', bgf::PlayerType::HUMAN);
+    std::optional<bgf::Move<char>> safe_move = std::nullopt;
+
+    for (const bgf::Move<char>& move : moves) {
+        sim->update_board(move);
+
+        bool opp_can_win = false;
+        if (sim->get_n_moves() >= 2) {
+            std::vector<bgf::Move<char>> opp_moves = sim->get_valid_moves('O');
+            for (const bgf::Move<char>& reply : opp_moves) {
+                sim->update_board(reply);
+                if (sim->is_win(opp)) {
+                    opp_can_win = true;
+                }
+                sim->undo_move(reply);
+                if (opp_can_win) {
+                    break;
+                }
+            }
+        }
+
+        sim->undo_move(move);
+
+        if (!opp_can_win) {
+            if (move.get_x() == 1 && move.get_y() == 1) {
+                return move;
+            }
+            if (!safe_move.has_value()) {
+                safe_move = move;
+            }
+        }
+    }
+
+    if (safe_move.has_value()) {
+        return safe_move;
+    }
+    return moves[0];
+}
+
 WordConsoleUI::WordConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
@@ -113,20 +176,12 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> WordConsoleUI::setup_players()
 
     for (int i = 0; i < 2; i++) {
         std::string name = prompt_player_name(labels[i]);
+        bgf::PlayerType type = prompt_player_type(labels[i]);
 
-        std::cout << "Choose " << labels[i] << " type:\n"
-                  << "1. Human\n"
-                  << "2. Random Computer\n> ";
-
-        int choice = 1;
-        while (!(std::cin >> choice) || (choice != 1 && choice != 2)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid choice. Enter 1 or 2: ";
-        }
-
-        if (choice == 2) {
+        if (type == bgf::PlayerType::RANDOM) {
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
+        } else if (type == bgf::PlayerType::AI) {
+            players[i] = std::make_shared<WordAIPlayer>(name, symbols[i]);
         } else {
             players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
         }

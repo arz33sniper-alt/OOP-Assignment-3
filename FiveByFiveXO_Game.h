@@ -4,6 +4,7 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
 class FiveByFiveBoard : public bgf::Board<char> {
@@ -22,6 +23,18 @@ public:
     bool is_draw(const bgf::Player<char>& player) const override;
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+};
+
+class FiveByFiveAIPlayer : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int evaluate(const FiveByFiveBoard& b) const;
+    int minimax(FiveByFiveBoard& b, int depth, bool is_max) const;
+
+public:
+    FiveByFiveAIPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class FiveByFiveConsoleUI : public bgf::ConsoleUI<char> {
