@@ -102,8 +102,20 @@ int fx,fy,tx,ty;
 std::cout<<player.get_name()<<"("player.get_symbol()<<") from_r from_c to_r to_c:";
 if(!(std::cin>>fx>>fy>>tx>>ty)){
 std::cin.clear();
-std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n')
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+return std::nullopt;
+
 }
+return bgf::Move<char>(tx,ty,player.get_symbol(),fx,fy);
 }
-}
+
+};
+int main(){
+auto board=std::make_shared<Board4x4>();
+auto UI=std::make_shared<UI4x4>();
+auto players=ui->setup_players();
+bgf::GameEngine<char> enginre(board,players,ui):
+engine.run();
+return 0;
+
 }
