@@ -100,7 +100,10 @@ return {makeplayer("player 1 (x)",'x'),makePlayer("player 2 (0)",'0')};
 std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player)override{
 int fx,fy,tx,ty;
 std::cout<<player.get_name()<<"("player.get_symbol()<<") from_r from_c to_r to_c:";
-if(!(std::cin)
+if(!(std::cin>>fx>>fy>>tx>>ty)){
+std::cin.clear();
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n')
+}
 }
 }
 }
