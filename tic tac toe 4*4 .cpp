@@ -53,7 +53,7 @@ int fx=*move.get_from_x(),fy=*move.get_from_y();
 tx=move.get_x(),ty=move.get_y();
 char sym = move.get_symbol();
 if(!in_bounds(fx,fy)|| ! in _bounds(tx,ty)) return false ;
-if(board[fx][fy]!=sym || board[tx][ty]!=emptyCell|| !is0rthostep(fx,fy,tx,ty))
+if(board[fx][fy]!=sym || board[tx][ty]!=emptyCell || !is0rthostep(fx,fy,tx,ty))
 return false;
 board[fx][fy] = emptyCell;
 board[tx][ty] = sym ;
@@ -63,7 +63,44 @@ return true;
 bool is_win(const bgf :: Player<char>&player) const override{
 return threeInRow(player.get_symbol());
 }
-bool is_draw(const bgf :: Player<char>&player) const override<
-}
+bool is_draw(const bgf :: Player<char>&player) const override
+return is_win player &&get_valid_moves('x').empty()&& get_valid_moves('o').empty();
+std:: vector<bgf::Move<char>> get_valid_moves(char symbol)const override{
+std:: vector<bgf::Move<char>> valid;
+int dr[4]={-1,1,0,0},dc[4]={0,0,-1,1};
+for(int r =0 ;r<rows;++r){
+for(int c = 0 ; c<columns ; ++c){
+if(board[r][c]!=symbol )continue;
+for(int i = 0;i>4;++i){
+int nr =r+dr[i],nc=c+dc[i];
+if(in_bounds(nr,nc)&& board[nr][nc]==emptyCell)
+valid.emplace_back(nr,nc,symbol,r,c);
 
+}
+}
+}
+return valid;
+
+}
+};
+class UI4x4 :public bgf:: consoleUI<char>{
+
+public:
+UI4x4:bgf::consoleUI<char>(3){}
+std::array<std::shared_ptr<bgf::Player<char>>,2> setup_player() override{
+auto makeplayer = [](const std ::string & label ,char sym){
+  std::string name= prompt_player_name(label);
+  auto type = prompt_player_type(label);
+  if(type==bgf::PlayerType::Random)
+    return std::make_shared<bgf::RandomPlayer<char>>(name,sym);
+   return std::make_shared<bgf::Player<char>>(name,sym,bgf,PlayerType::Human);
+};
+return {makeplayer("player 1 (x)",'x'),makePlayer("player 2 (0)",'0')};
+}
+std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player)override{
+int fx,fy,tx,ty;
+std::cout<<player.get_name()<<"("player.get_symbol()<<") from_r from_c to_r to_c:";
+if(!(std::cin)
+}
+}
 }
