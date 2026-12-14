@@ -35,6 +35,36 @@ bool is _win (Player<char>*p) override{
   char s =p->get_symbol();
 for (int i=0 ; i<7 ;i++){
   auto a= winLines[i][0], b = winLines [i][1],d=winLines[i][2];
-if(board)
+if(board[a[0]][a[1]]==s &&board[b[0]][b[1]]==s&& board[d[0]][d[1]] ==s)
+return true;
 }
+return false;
 }
+bool is_lose(Player<char>*p)override {return false ;}
+bool is_draw(Player<Char>*p)override{
+return ! is_win(p) && n_moves>=9;
+
+}
+bool game_is_over(Player<char>*p) override{
+return is_win(p) || is_draw(p);
+}
+};
+class pyramidUI :public UI<char>{
+public:
+pyramidUI(): UI<char>("pyramid tic-tac-toe",3){}
+Move<char>* get_move(Player<char>*p) override{
+int r, c;
+cout <<p-> get_name()<<"("p->get_symbol()<<") row and col : ";
+cin>>r>>c;
+ return new Move<char>(r,c,p->get_symbol());
+
+}
+Player<char>* create_player(string& name,char symbol,PlayerType type)override{
+return new Player<char>(name,symbol,type);
+
+}
+Player<char>*create_player(string&name, char symbol,PlayerType type)override{
+return newPlayer<char>(name, symbol,type);
+}
+};
+
