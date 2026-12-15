@@ -3,6 +3,8 @@
 #include "InfinityXO_Game.h"
 #include <iostream>
 #include "xoBoard.h"
+#include "Misere_Game.h"
+#include "Diamond_Game.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -21,6 +23,22 @@ void play_infinity_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -29,6 +47,8 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Infinity Tic-Tac-Toe (3x3)\n"
+            << "3. Misere Tic-Tac-Toe (3x3)\n"
+            << "4. Diamond Tic-Tac-Toe (5x5)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -47,6 +67,12 @@ int main() {
             break;
         case 2:
             play_infinity_xo();
+            break;
+        case 3:
+            play_misere();
+            break;
+        case 4:
+            play_diamond(); 
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
