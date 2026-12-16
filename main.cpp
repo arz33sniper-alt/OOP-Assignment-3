@@ -54,17 +54,17 @@ void play_word_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-void play_four_by_four_xo() {
-    auto ui = std::make_shared<FourByFourConsoleUI>();
-    auto board = std::make_shared<FourByFourBoard>();
+void tic_tac_toe_4*4() {
+    auto ui = std::make_shared<tic_tac_toe_4*4ConsoleUI>();
+    auto board = std::make_shared<tic_tac_toe_4*4Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-void play_four_by_four_xo() {
-    auto ui = std::make_shared<FourByFourConsoleUI>();
-    auto board = std::make_shared<FourByFourBoard>();
+void pyramid_tic_tac_toe() {
+    auto ui = std::make_shared<pyramid_tic_tac_toeConsoleUI>();
+    auto board = std::make_shared<pyramid_tic_tac_toeBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
