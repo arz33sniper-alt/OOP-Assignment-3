@@ -7,6 +7,8 @@
 #include "WordXO_Game.h"
 #include "pyramid_tic_tac_toe.h"
 #include "tic_tac_toe_4*4.h"
+#include "SUS_Game.h"
+#include "FourInRow_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -73,6 +75,24 @@ void pyramid_tic_tac_toe() {
     game.run();
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_four_in_row() {
+    auto ui = std::make_shared<FourInRowConsoleUI>();
+    auto board = std::make_shared<FourInRowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 int main() {
     while (true) {
@@ -86,6 +106,8 @@ int main() {
             << "5. Word Tic-Tac-Toe (3x3)\n"
             << "6.pyramid_tic_tac_toe\n"
             << "7.tic_tac_toe_4*4\n"
+            << "8. SUS (3x3)\n"
+            << "9. Four-in-a-row (6x7)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -119,6 +141,12 @@ int main() {
             break;
         case 7:
            tic_tac_toe_4*4();
+            break;
+        case 8:
+            play_sus();
+            break;
+        case 9:
+            play_four_in_row();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
