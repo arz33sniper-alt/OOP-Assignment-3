@@ -16,11 +16,11 @@ FILES2:        InfinityXO_Game.h, InfinityXO_Game.cpp (Group Game 1 w/ Khaled Mo
 ID3:           20250275
 NAME3:         Sara Yasser Abdelmotelb
 EMAIL3:        20250275@stud.fci-cu.edu.eg
-FILES3:        MemoryXO_UI.h, MemoryXO_UI.cpp (Group Game 2 w/ Reem Hamdy) | Part 2: Misere_Game.h, Misere_Game.cpp, Diamond_Game.h, Diamond_Game.cpp
+FILES3:        MemoryXO_UI.h, MemoryXO_UI.cpp (Group Game 2 w/ Reem Hamdy), NumericalXO_Game.h, NumericalXO_Game.cpp (Group Game 3 w/ Reem Hamdy - Board part) | Part 2: Misere_Game.h, Misere_Game.cpp, Diamond_Game.h, Diamond_Game.cpp
 
 ID4:           20250823
 NAME4:         Reem Hamdy Tawfik Alrefaay
 EMAIL4:        20250823@stud.fci-cu.edu.eg
-FILES4:        xoBoard.h, xoBoard.cpp (Group Game 2 w/ Sara Yasser Abdelmotelb) | Part 2: TicTacToe4x4_Game.h, tic_tac_toe_4x4.cpp, PyramidXO_Game.h, PyramidXO_Game.cpp, NumericalXO_Game.h, NumericalXO_Game.cpp
+FILES4:        xoBoard.h, xoBoard.cpp (Group Game 2 w/ Sara Yasser Abdelmotelb), NumericalXO_Game.h, NumericalXO_Game.cpp (Group Game 3 w/ Sara Yasser Abdelmotelb - UI part) | Part 2: TicTacToe4x4_Game.h, tic_tac_toe_4x4.cpp, PyramidXO_Game.h, PyramidXO_Game.cpp
 
 GITHUB:        https://github.com/arz33sniper-alt/OOP-Assignment-3
