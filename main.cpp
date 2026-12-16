@@ -82,6 +82,8 @@ int main() {
             << "3. Memory Tic-Tac-Toe (3x3)\n"
             << "4. 5x5 Tic-Tac-Toe\n"
             << "5. Word Tic-Tac-Toe (3x3)\n"
+            << "6.pyramid_tic_tac_toe\n"
+            << "7.tic_tac_toe_4*4\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -109,6 +111,12 @@ int main() {
             break;
         case 5:
             play_word_xo();
+            break;
+         case 6:
+           pyramid_tic_tac_toe();
+            break;
+        case 7:
+           tic_tac_toe_4*4();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
