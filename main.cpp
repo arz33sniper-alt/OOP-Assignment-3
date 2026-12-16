@@ -5,6 +5,8 @@
 #include "MemoryXO_UI.h"
 #include "FiveByFiveXO_Game.h"
 #include "WordXO_Game.h"
+#include "pyramid_tic_tac_toe.h"
+#include "tic_tac_toe_4*4.h"
 #include <iostream>
 
 void play_xo() {
