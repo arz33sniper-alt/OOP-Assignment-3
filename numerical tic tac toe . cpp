@@ -1,0 +1,22 @@
+class NumericalUI :public UI<int>;
+{
+public:
+  NumericalUI():UI<int> ("Numerical tic tac toe",3){}
+Move<int>* get_move(Player<int>*p)override{
+int r,c,val;
+char role= p-> get_symbol();
+while (true){
+cout<<p-> get_name()<< (role=='0'?"(odd 1,3,5,7,9) ":"(even 2,4,6,8)")
+<<"enter row, col, num:"
+cin>>r>>c>>val;
+if(r>=0 &&r<3&& c>=0&& c< 3&& val>=1 &&val<=9){
+if((role=='0' && val %2 ==1 || role !='0' && val%2 ==0))
+return new Move<int>(r,c,val);
+}
+cout<< "invalid move, try again.\n";
+}
+}
+Player<int>*create_player(string&name, int symbol,PlayerType type)override{
+return new Player<int>(name,symbol, type);
+}
+};
